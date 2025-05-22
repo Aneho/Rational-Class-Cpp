@@ -1,0 +1,54 @@
+
+Example: Construction and Normalization
+a = 2/3, b = 2/3, c = -3/4, d = 5, e = 0
+
+Example: Arithmetic with Rational + Rational
+2/3 + -3/4 = -1/12
+2/3 - -3/4 = 17/12
+2/3 * -3/4 = -1/2
+2/3 / -3/4 = -8/9
+
+Example: Compound Assignment with Rational
+x += 1/4: 3/4
+x -= 1/8: 5/8
+x *= 4/3: 5/6
+x /= 2: 5/12
+
+Example: Comparison Operators
+3/5 == 3/5? true
+3/5 != 4/5? true
+3/5 < 4/5? true
+4/5 >= 3/5? true
+
+Example: Mixing with int and double (Arithmetic)
+3/4 + 2 = 11/4
+2 + 3/4 = 11/4
+3/4 * 1.5 = 9/8
+0.5 * 3/4 = 3/8
+
+Example: Mixing with int and double (Assignment)
+assign += 1: 5/3
+assign -= 0.5: 7/6
+assign *= 2.0: 7/3
+assign /= 3: 7/9
+
+Example: Mixing with bool (treated as 1/0)
+5/6 == true? false
+true == 5/6? false
+false != 5/6? true
+
+Example: Integer Check and toDouble
+2 isInteger? true
+7/3 toDouble() = 2.33333
+
+Example: Input Parsing with Exception Handling
+Parsed: 3/4
+Parsed: 5
+Parsed: -2/3
+Skipping invalid input: Denominator cannot be zero
+
+Example: Invalid Construction Exception
+Caught exception: Denominator cannot be zero
+
+Example: Division by Zero Exception
+Caught exception: Division by zero

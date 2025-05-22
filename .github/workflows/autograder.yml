@@ -1,0 +1,37 @@
+name: Autograde Rational Assignment
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up C++ and CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Install GoogleTest dependencies
+        run: sudo apt-get update && sudo apt-get install -y libgtest-dev cmake g++ wget
+
+      - name: Download protected files
+        run: |
+          mkdir -p tests
+          mkdir -p include
+          mkdir -p src
+          wget -O tests/test_rational.cpp https://raw.githubusercontent.com/CSE-310-UofL/programming_assignment_unit_tests/refs/heads/main/rational_number_programming_assignment/tests/test_rational.cpp
+          wget -O CMakeLists.txt https://raw.githubusercontent.com/CSE-310-UofL/programming_assignment_unit_tests/refs/heads/main/rational_number_programming_assignment/CMakeLists.txt
+          wget -O tests/CMakeLists.txt https://raw.githubusercontent.com/CSE-310-UofL/programming_assignment_unit_tests/refs/heads/main/rational_number_programming_assignment/tests/CMakeLists.txt
+
+      - name: Configure project
+        run: cmake -B build
+
+      - name: Build project
+        run: cmake --build build
+
+      - name: Run tests
+        run: cd build && ctest --output-on-failure
