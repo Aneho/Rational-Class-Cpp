@@ -31,19 +31,27 @@ public:
 
     // Arithmetic operators
     Rational operator+(const Rational& rhs) const;
+    Rational operator-(const Rational& rhs) const;
+    Rational operator*(const Rational& rhs) const;
+    Rational operator/(const Rational& rhs) const;
     //INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
 
     // Compound assignment
     Rational& operator+=(const Rational& rhs);
-    //INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER COMPOUND ASSIGNMENT OPERATORS
-
+    Rational& operator-=(const Rational& rhs);
+    Rational& operator*=(const Rational& rhs);
+    Rational& operator/=(const Rational& rhs);
 
     // Assignment
     Rational& operator=(const Rational& other);
 
     // Comparison operators
     bool operator==(const Rational& rhs) const;
-    //INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER COMPARISON OPERATORS
+    bool operator!=(const Rational& rhs) const;
+    bool operator<(const Rational& rhs) const;
+    bool operator<=(const Rational& rhs) const;
+    bool operator>(const Rational& rhs) const;
+    bool operator>=(const Rational& rhs) const;
 
     // Stream I/O
     // THE FOLLOWING ARE FRIEND FUNCTIONS

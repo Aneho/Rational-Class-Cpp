@@ -67,7 +67,7 @@ bool Rational::operator==(const Rational& rhs) const {
     return numerator == rhs.numerator && denominator == rhs.denominator;
 }
 
-// INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER COMPARISON OPERATORS
+// INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER COMPARISO OPERATORSN
 
 // Stream output
 std::ostream& operator<<(std::ostream& os, const Rational& r) {
