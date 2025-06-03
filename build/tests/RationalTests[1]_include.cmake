@@ -1,5 +1,0 @@
-if(EXISTS "C:/Users/Anesa/cse_310/rational-numbers-c-class-Aneho/build/tests/RationalTests[1]_tests.cmake")
-  include("C:/Users/Anesa/cse_310/rational-numbers-c-class-Aneho/build/tests/RationalTests[1]_tests.cmake")
-else()
-  add_test(RationalTests_NOT_BUILT RationalTests_NOT_BUILT)
-endif()
