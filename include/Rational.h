@@ -34,6 +34,29 @@ public:
     Rational operator-(const Rational& rhs) const;
     Rational operator*(const Rational& rhs) const;
     Rational operator/(const Rational& rhs) const;
+
+    Rational operator+(int) const;
+    Rational operator-(int) const;
+    Rational operator*(int) const;
+    Rational operator/(int) const;
+
+    Rational operator+(float) const;
+    Rational operator-(float) const;
+    Rational operator*(float) const;
+    Rational operator/(float) const;
+
+    // Friend functions for int op Rational
+    friend Rational operator+(int, const Rational&);
+    friend Rational operator-(int, const Rational&);
+    friend Rational operator*(int, const Rational&);
+    friend Rational operator/(int, const Rational&);
+
+    // Friend functions for float op Rational
+    friend Rational operator+(float, const Rational&);
+    friend Rational operator-(float, const Rational&);
+    friend Rational operator*(float, const Rational&);
+    friend Rational operator/(float, const Rational&);
+
     //INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
 
     // Compound assignment

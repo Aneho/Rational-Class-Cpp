@@ -28,6 +28,10 @@ Rational::Rational(double value) {
 void Rational::normalize() {
     // Ensure denominator is positive
     // reduce the fraction
+    if (denominator < 0) {
+        numerator = -numerator;
+        denominator = -denominator;
+    }
 }
 
 
@@ -55,8 +59,55 @@ Rational Rational::operator+(const Rational& rhs) const {
 // INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
 
 // Compound assignment
+// Rational op= Rational
 Rational& Rational::operator+=(const Rational& rhs) {
     *this = *this + rhs;
+    return *this;
+}
+Rational& Rational::operator-=(const Rational& rhs) {
+    *this = *this - rhs;
+    return *this;
+}
+Rational& Rational::operator*=(const Rational& rhs) {
+    *this = *this * rhs;
+    return *this;
+}
+Rational& Rational::operator/=(const Rational& rhs) {
+    *this = *this / rhs;
+    return *this;
+}
+
+Rational& Rational::operator+=(int rhs) {
+    *this = *this + Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator-=(int rhs) {
+    *this = *this - Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator*=(int rhs) {
+    *this = *this * Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator/=(int rhs) {
+    *this = *this / Rational(rhs);
+    return *this;
+}
+
+Rational& Rational::operator+=(float rhs) {
+    *this = *this + Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator-=(float rhs) {
+    *this = *this - Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator*=(float rhs) {
+    *this = *this * Rational(rhs);
+    return *this;
+}
+Rational& Rational::operator/=(float rhs) {
+    *this = *this / Rational(rhs);
     return *this;
 }
 
@@ -66,6 +117,78 @@ Rational& Rational::operator+=(const Rational& rhs) {
 bool Rational::operator==(const Rational& rhs) const {
     return numerator == rhs.numerator && denominator == rhs.denominator;
 }
+bool Rational::operator!=(const Rational& rhs) const {
+    return !(*this == rhs);
+}
+
+bool Rational::operator<(const Rational& rhs) const {
+    return numerator * rhs.denominator < rhs.numerator * denominator;
+}
+
+bool Rational::operator<=(const Rational& rhs) const {
+    return *this < rhs || *this == rhs;
+}
+
+bool Rational::operator>(const Rational& rhs) const {
+    return !(*this <= rhs);
+}
+
+bool Rational::operator>=(const Rational& rhs) const {
+    return !(*this < rhs);
+}
+
+bool Rational::operator==(int rhs) const {
+    return *this == Rational(rhs);
+}
+
+bool Rational::operator!=(int rhs) const {
+    return *this != Rational(rhs);
+}
+
+bool Rational::operator<(int rhs) const {
+    return *this < Rational(rhs);
+}
+
+bool Rational::operator<=(int rhs) const {
+    return *this <= Rational(rhs);
+}
+
+bool Rational::operator>(int rhs) const {
+    return *this > Rational(rhs);
+}
+
+bool Rational::operator>=(int rhs) const {
+    return *this >= Rational(rhs);
+}
+
+double Rational::toDouble() const {
+    return static_cast<double>(numerator) / denominator;
+}
+
+bool Rational::operator==(float rhs) const {
+    return toDouble() == static_cast<double>(rhs);
+}
+
+bool Rational::operator!=(float rhs) const {
+    return toDouble() != static_cast<double>(rhs);
+}
+
+bool Rational::operator<(float rhs) const {
+    return toDouble() < static_cast<double>(rhs);
+}
+
+bool Rational::operator<=(float rhs) const {
+    return toDouble() <= static_cast<double>(rhs);
+}
+
+bool Rational::operator>(float rhs) const {
+    return toDouble() > static_cast<double>(rhs);
+}
+
+bool Rational::operator>=(float rhs) const {
+    return toDouble() >= static_cast<double>(rhs);
+}
+
 
 // INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER COMPARISO OPERATORSN
 
