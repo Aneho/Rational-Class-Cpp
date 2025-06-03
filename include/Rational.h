@@ -15,55 +15,74 @@ private:
 
 public:
     // Constructors
-    Rational(int num = 0, int denom = 1);
+    Rational(int num, int denom);
+    Rational(int whole);
     Rational(float value);
     Rational(double value);
-
+    Rational(const Rational& other);
+    Rational& operator=(const Rational& other);
     // Accessors
     //INSTRUCTOR HINT : These are the only getters you need. You do not need to add setters
     int getNumerator() const;
     int getDenominator() const;
 
-    // Type conversion and checks
+
+     // Type conversion and checks
     // INSTRUCTOR HINT : You do not need to add any additional type conversion or check functions
     bool isInteger() const;
     double toDouble() const;
 
-    // Arithmetic operators
+    
+
+
+    // Arithmetic operators with Rational
     Rational operator+(const Rational& rhs) const;
     Rational operator-(const Rational& rhs) const;
     Rational operator*(const Rational& rhs) const;
     Rational operator/(const Rational& rhs) const;
 
+    // Arithmetic with int
     Rational operator+(int) const;
     Rational operator-(int) const;
     Rational operator*(int) const;
     Rational operator/(int) const;
 
+    // Arithmetic with float
     Rational operator+(float) const;
     Rational operator-(float) const;
     Rational operator*(float) const;
     Rational operator/(float) const;
 
-    // Friend functions for int op Rational
-    friend Rational operator+(int, const Rational&);
-    friend Rational operator-(int, const Rational&);
-    friend Rational operator*(int, const Rational&);
-    friend Rational operator/(int, const Rational&);
+    // Arithmetic with double
+    Rational operator+(double) const;
+    Rational operator-(double) const;
+    Rational operator*(double) const;
+    Rational operator/(double) const;
 
-    // Friend functions for float op Rational
-    friend Rational operator+(float, const Rational&);
-    friend Rational operator-(float, const Rational&);
-    friend Rational operator*(float, const Rational&);
-    friend Rational operator/(float, const Rational&);
-
-    //INSTRUCTOR HINT : YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
-
-    // Compound assignment
+ // Compound assignment
     Rational& operator+=(const Rational& rhs);
     Rational& operator-=(const Rational& rhs);
     Rational& operator*=(const Rational& rhs);
     Rational& operator/=(const Rational& rhs);
+
+    // Compound assignment with int
+    Rational& operator+=(int value) { return *this += Rational(value); }
+    Rational& operator-=(int value) { return *this -= Rational(value); }
+    Rational& operator*=(int value) { return *this *= Rational(value); }
+    Rational& operator/=(int value) { return *this /= Rational(value); }
+
+    // Compound assignment with float
+    Rational& operator+=(float value) { return *this += Rational(value); }
+    Rational& operator-=(float value) { return *this -= Rational(value); }
+    Rational& operator*=(float value) { return *this *= Rational(value); }
+    Rational& operator/=(float value) { return *this /= Rational(value); }
+
+    // Compound assignment with double
+    Rational& operator+=(double value) { return *this += Rational(value); }
+    Rational& operator-=(double value) { return *this -= Rational(value); }
+    Rational& operator*=(double value) { return *this *= Rational(value); }
+    Rational& operator/=(double value) { return *this /= Rational(value); }
+
 
     // Assignment
     Rational& operator=(const Rational& other);
@@ -76,7 +95,32 @@ public:
     bool operator>(const Rational& rhs) const;
     bool operator>=(const Rational& rhs) const;
 
-    // Stream I/O
+    // Comparison with int
+    bool operator==(int rhs) const { return *this == Rational(rhs); }
+    bool operator!=(int rhs) const { return !(*this == rhs); }
+    bool operator<(int rhs) const { return *this < Rational(rhs); }
+    bool operator<=(int rhs) const { return *this <= Rational(rhs); }
+    bool operator>(int rhs) const { return *this > Rational(rhs); }
+    bool operator>=(int rhs) const { return *this >= Rational(rhs); }
+
+    // Comparison with float
+    bool operator==(float rhs) const { return *this == Rational(rhs); }
+    bool operator!=(float rhs) const { return !(*this == rhs); }
+    bool operator<(float rhs) const { return *this < Rational(rhs); }
+    bool operator<=(float rhs) const { return *this <= Rational(rhs); }
+    bool operator>(float rhs) const { return *this > Rational(rhs); }
+    bool operator>=(float rhs) const { return *this >= Rational(rhs); }
+
+    // Comparison with double
+    bool operator==(double rhs) const { return *this == Rational(rhs); }
+    bool operator!=(double rhs) const { return !(*this == rhs); }
+    bool operator<(double rhs) const { return *this < Rational(rhs); }
+    bool operator<=(double rhs) const { return *this <= Rational(rhs); }
+    bool operator>(double rhs) const { return *this > Rational(rhs); }
+    bool operator>=(double rhs) const { return *this >= Rational(rhs); }
+
+    // Friend functions for
+   // Stream I/O
     // THE FOLLOWING ARE FRIEND FUNCTIONS
     // They are not members of the class but can access private members
     // This allows us to use the << operator to print Rational objects

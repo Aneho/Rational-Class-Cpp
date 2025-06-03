@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Anesa\cse_310\rational-numbers-c-class-Aneho\tests\test_rational.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Anesa\cse_310\rational-numbers-c-class-Aneho\src\Rational.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Anesa\cse_310\rational-numbers-c-class-Aneho\tests\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A6A5C8AB-6FAF-3D05-8FBC-9AC69D7342CF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

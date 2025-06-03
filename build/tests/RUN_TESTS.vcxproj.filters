@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Anesa\cse_310\rational-numbers-c-class-Aneho\build\CMakeFiles\1c8d90fcaf43ea51cd2693b766cb0330\RUN_TESTS_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{685D62CD-5954-3224-9034-71F7143BDAE1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
