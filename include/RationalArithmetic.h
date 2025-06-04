@@ -26,14 +26,6 @@ Rational operator/(const Rational& lhs, T rhs) {
     return lhs / Rational(rhs);
 }
 
-/*
-INSTRUCTOR HINT
-YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
-*/
-
-
-
-// The following represents operator overloads where Rational is the right operand
 // T op Rational
 
 
@@ -55,25 +47,27 @@ Rational operator-(T lhs, const Rational& rhs) {
 }
 
 
-/*
-INSTRUCTOR HINT
-YOU NEED TO ADD THE OTHER ARITHMETIC OPERATORS
-*/
 
-
-
-
-// The following represents operator overloads for compound assignments
 // Rational op= T
 template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
 Rational& operator+=(Rational& lhs, T rhs) {
-    lhs = lhs + Rational(rhs);
+    lhs += Rational(rhs);
     return lhs;
 }
 
-/*
-INSTRUCTOR HINT
-YOU NEED TO ADD THE OTHER COMPOUND ASSIGNMENT OPERATORS
-*/
+Rational& operator-=(Rational& lhs, T rhs) {
+    lhs -= Rational(rhs);
+    return lhs;
+}
+
+Rational& operator*=(Rational& lhs, T rhs) {
+    lhs *= Rational(rhs);
+    return lhs;
+}
+
+Rational& operator/=(Rational& lhs, T rhs) {
+    lhs /= Rational(rhs);
+    return lhs;
+}
 
 #endif // RATIONAL_ARITHMETIC_H
