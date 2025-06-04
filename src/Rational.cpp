@@ -1,8 +1,14 @@
 #include "Rational.h"
 
 int gcd(int a, int b) {
-    return b == 0 ? a : gcd(b, a % b);
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return std::abs(a);
 }
+
 
 // --- Constructors ---
 Rational::Rational(int num, int denom) : numerator(num), denominator(denom) {
@@ -28,9 +34,9 @@ Rational& Rational::operator=(const Rational& other) {
 
 // --- Normalization ---
 void Rational::normalize() {
-    int gcd = std::gcd(numerator, denominator);
-    numerator /= gcd;
-    denominator /= gcd;
+    int gcdValue = gcd(numerator, denominator);
+    numerator /= gcdValue;
+    denominator /= gcdValue;
     if (denominator < 0) {
         numerator = -numerator;
         denominator = -denominator;
