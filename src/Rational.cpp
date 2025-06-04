@@ -1,5 +1,9 @@
 #include "Rational.h"
 
+int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
 // --- Constructors ---
 Rational::Rational(int num, int denom) : numerator(num), denominator(denom) {
     if (denom == 0) throw std::domain_error("Denominator cannot be zero");
