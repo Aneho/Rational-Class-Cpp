@@ -1,21 +1,17 @@
-#include "Rational.h"More actions
+#include "Rational.h"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
 #include <numeric>
 #include <stdexcept>
 
-Rational::Rational() : numerator(0), denominator(1) {}
-// Normalize rational number (ensures denominator > 0 and reduced form)
+
 void Rational::normalize() {
-    if (denominator == 0) {
-        throw std::domain_error("Denominator cannot be zero");
+    if (denominator < 0) {
+        numerator = -numerator;
+        denominator = -denominator;
     }
 
-    if (denominator < 0) {
-        numerator *= -1;
-        denominator *= -1;
-    }
 
     int gcd = std::gcd(numerator, denominator);
     numerator /= gcd;
@@ -24,12 +20,12 @@ void Rational::normalize() {
 
 // Constructors
 Rational::Rational(int num, int denom) : numerator(num), denominator(denom) {
+    if (denominator == 0) {
+        throw std::invalid_argument("Denominator cannot be zero");
+    }
     normalize();
 }
 
-Rational::Rational(int whole) : numerator(whole), denominator(1) {
-    normalize();
-}
 
 Rational::Rational(float value) {
     constexpr int scale = 1000000;
@@ -39,8 +35,12 @@ Rational::Rational(float value) {
 }
 
 Rational::Rational(double value) {
-    constexpr int scale = 1000000;
-    numerator = static_cast<int>(std::round(value * scale));
+    const int scale = 1000000;
+    int sign = (value < 0) ? -1 : 1;
+    value = std::abs(value);
+
+    int num = static_cast<int>(std::round(value * scale));
+    numerator = sign * num;
     denominator = scale;
     normalize();
 }
@@ -65,7 +65,7 @@ int Rational::getDenominator() const {
 
 // Helpers
 bool Rational::isInteger() const {
-    return denominator != 0 && numerator % denominator == 0;
+    return denominator == 1;
 }
 
 double Rational::toDouble() const {
@@ -96,34 +96,6 @@ Rational Rational::operator/(const Rational& rhs) const {
     return Rational(numerator * rhs.denominator, denominator * rhs.numerator);
 }
 
-// Arithmetic: Rational op int
-Rational Rational::operator+(int value) const { return *this + Rational(value); }
-Rational Rational::operator-(int value) const { return *this - Rational(value); }
-Rational Rational::operator*(int value) const { return *this * Rational(value); }
-Rational Rational::operator/(int value) const { return *this / Rational(value); }
-
-// Arithmetic: Rational op float
-Rational Rational::operator+(float value) const { return *this + Rational(value); }
-Rational Rational::operator-(float value) const { return *this - Rational(value); }
-Rational Rational::operator*(float value) const { return *this * Rational(value); }
-Rational Rational::operator/(float value) const { return *this / Rational(value); }
-
-// Arithmetic: Rational op double
-// Arithmetic: Rational op double
-Rational Rational::operator*(double value) const {
-    return *this * Rational(value);
-}
-Rational Rational::operator+(double value) const {
-    return *this + Rational(value);
-}
-
-Rational Rational::operator-(double value) const {
-    return *this - Rational(value);
-}
-
-Rational Rational::operator/(double value) const {
-    return *this / Rational(value);
-}
 
 
 // Compound assignments
@@ -161,7 +133,7 @@ bool Rational::operator<=(const Rational& rhs) const {
     return *this < rhs || *this == rhs;
 }
 bool Rational::operator>(const Rational& rhs) const {
-    return rhs < *this;
+    return !(*this <= rhs);
 }
 bool Rational::operator>=(const Rational& rhs) const {
     return !(*this < rhs);
@@ -169,10 +141,10 @@ bool Rational::operator>=(const Rational& rhs) const {
 
 // Stream operators
 std::ostream& operator<<(std::ostream& os, const Rational& r) {
-    if (r.getDenominator() == 1)
-        os << r.getNumerator();  // ✅ just the numerator if denominator is 1
-    else
-        os << r.getNumerator() << '/' << r.getDenominator();
+     os << r.getNumerator();
+     if (r.getDenominator() != 1)
+            os << '/' << r.getDenominator();
+        
     return os;
 }
 
@@ -180,15 +152,12 @@ std::ostream& operator<<(std::ostream& os, const Rational& r) {
 std::istream& operator>>(std::istream& is, Rational& r) {
     int num = 0, denom = 1;
     char ch;
-
     is >> num;
     if (is.peek() == '/') {
         is >> ch >> denom;
     }
-
     if (denom == 0) {
-        is.setstate(std::ios::failbit);
-        return is;
+        throw std::invalid_argument("Denominator cannot be zero");
     }
 
     r = Rational(num, denom);
