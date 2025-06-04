@@ -85,8 +85,7 @@ public:
     Rational& operator/=(double value) { return *this /= Rational(value); }
 
 
-    // Assignment
-    Rational& operator=(const Rational& other);
+   
 
     // Comparison operators
     bool operator==(const Rational& rhs) const;
