@@ -108,6 +108,24 @@ Rational Rational::operator-(float value) const { return *this - Rational(value)
 Rational Rational::operator*(float value) const { return *this * Rational(value); }
 Rational Rational::operator/(float value) const { return *this / Rational(value); }
 
+// Arithmetic: Rational op double
+// Arithmetic: Rational op double
+Rational Rational::operator*(double value) const {
+    return *this * Rational(value);
+}
+Rational Rational::operator+(double value) const {
+    return *this + Rational(value);
+}
+
+Rational Rational::operator-(double value) const {
+    return *this - Rational(value);
+}
+
+Rational Rational::operator/(double value) const {
+    return *this / Rational(value);
+}
+
+
 // Compound assignments
 Rational& Rational::operator+=(const Rational& rhs) {
     *this = *this + rhs;
