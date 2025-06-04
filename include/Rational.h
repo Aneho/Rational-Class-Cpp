@@ -15,13 +15,11 @@ private:
 
 public:
     // Constructors
-    Rational();
     Rational(int num, int denom);
-    Rational(int whole);
     Rational(float value);
     Rational(double value);
-    Rational(const Rational& other);
-    Rational& operator=(const Rational& other);
+ 
+
     // Accessors
     //INSTRUCTOR HINT : These are the only getters you need. You do not need to add setters
     int getNumerator() const;
@@ -35,30 +33,12 @@ public:
 
     
 
-
-    // Arithmetic with int
-    Rational operator+(int value) const;
-    Rational operator-(int value) const;
-    Rational operator*(int value) const;
-    Rational operator/(int value) const;
-
     // Arithmetic operators with Rational
     Rational operator+(const Rational& rhs) const;
     Rational operator-(const Rational& rhs) const;
     Rational operator*(const Rational& rhs) const;
     Rational operator/(const Rational& rhs) const;
 
-    // Arithmetic with float
-    Rational operator+(float value) const;
-    Rational operator-(float value) const;
-    Rational operator*(float value) const;
-    Rational operator/(float value) const;
-
-    // Arithmetic with double
-    Rational operator+(double value) const;
-    Rational operator-(double value) const;
-    Rational operator*(double value) const;
-    Rational operator/(double value) const;
 
  // Compound assignment
     Rational& operator+=(const Rational& rhs);
@@ -66,26 +46,7 @@ public:
     Rational& operator*=(const Rational& rhs);
     Rational& operator/=(const Rational& rhs);
 
-    // Compound assignment with int
-    Rational& operator+=(int value) { return *this += Rational(value); }
-    Rational& operator-=(int value) { return *this -= Rational(value); }
-    Rational& operator*=(int value) { return *this *= Rational(value); }
-    Rational& operator/=(int value) { return *this /= Rational(value); }
-
-    // Compound assignment with float
-    Rational& operator+=(float value) { return *this += Rational(value); }
-    Rational& operator-=(float value) { return *this -= Rational(value); }
-    Rational& operator*=(float value) { return *this *= Rational(value); }
-    Rational& operator/=(float value) { return *this /= Rational(value); }
-
-    // Compound assignment with double
-    Rational& operator+=(double value) { return *this += Rational(value); }
-    Rational& operator-=(double value) { return *this -= Rational(value); }
-    Rational& operator*=(double value) { return *this *= Rational(value); }
-    Rational& operator/=(double value) { return *this /= Rational(value); }
-
-
-   
+  
 
     // Comparison operators
     bool operator==(const Rational& rhs) const;
@@ -94,30 +55,6 @@ public:
     bool operator<=(const Rational& rhs) const;
     bool operator>(const Rational& rhs) const;
     bool operator>=(const Rational& rhs) const;
-
-    // Comparison with int
-    bool operator==(int rhs) const { return *this == Rational(rhs); }
-    bool operator!=(int rhs) const { return !(*this == rhs); }
-    bool operator<(int rhs) const { return *this < Rational(rhs); }
-    bool operator<=(int rhs) const { return *this <= Rational(rhs); }
-    bool operator>(int rhs) const { return *this > Rational(rhs); }
-    bool operator>=(int rhs) const { return *this >= Rational(rhs); }
-
-    // Comparison with float
-    bool operator==(float rhs) const { return *this == Rational(rhs); }
-    bool operator!=(float rhs) const { return !(*this == rhs); }
-    bool operator<(float rhs) const { return *this < Rational(rhs); }
-    bool operator<=(float rhs) const { return *this <= Rational(rhs); }
-    bool operator>(float rhs) const { return *this > Rational(rhs); }
-    bool operator>=(float rhs) const { return *this >= Rational(rhs); }
-
-    // Comparison with double
-    bool operator==(double rhs) const { return *this == Rational(rhs); }
-    bool operator!=(double rhs) const { return !(*this == rhs); }
-    bool operator<(double rhs) const { return *this < Rational(rhs); }
-    bool operator<=(double rhs) const { return *this <= Rational(rhs); }
-    bool operator>(double rhs) const { return *this > Rational(rhs); }
-    bool operator>=(double rhs) const { return *this >= Rational(rhs); }
 
     // Friend functions for
    // Stream I/O
