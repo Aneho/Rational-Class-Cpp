@@ -1,4 +1,4 @@
-#include "Rational.h"
+#include "Rational.h"More actions
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -9,7 +9,7 @@ Rational::Rational() : numerator(0), denominator(1) {}
 // Normalize rational number (ensures denominator > 0 and reduced form)
 void Rational::normalize() {
     if (denominator == 0) {
-        throw std::invalid_argument("Denominator cannot be zero");
+        throw std::domain_error("Denominator cannot be zero");
     }
 
     if (denominator < 0) {
@@ -92,7 +92,7 @@ Rational Rational::operator*(const Rational& rhs) const {
 }
 
 Rational Rational::operator/(const Rational& rhs) const {
-    if (rhs.numerator == 0) throw std::invalid_argument("Division by zero");
+    if (rhs.numerator == 0) throw std::domain_error("Division by zero");
     return Rational(numerator * rhs.denominator, denominator * rhs.numerator);
 }
 
@@ -169,18 +169,28 @@ bool Rational::operator>=(const Rational& rhs) const {
 
 // Stream operators
 std::ostream& operator<<(std::ostream& os, const Rational& r) {
-    os << r.getNumerator() << '/' << r.getDenominator();
+    if (r.getDenominator() == 1)
+        os << r.getNumerator();  // ✅ just the numerator if denominator is 1
+    else
+        os << r.getNumerator() << '/' << r.getDenominator();
     return os;
 }
 
+
 std::istream& operator>>(std::istream& is, Rational& r) {
-    int num, denom;
-    char slash;
-    is >> num >> slash >> denom;
-    if (slash != '/' || denom == 0) {
+    int num = 0, denom = 1;
+    char ch;
+
+    is >> num;
+    if (is.peek() == '/') {
+        is >> ch >> denom;
+    }
+
+    if (denom == 0) {
         is.setstate(std::ios::failbit);
         return is;
     }
+
     r = Rational(num, denom);
     return is;
 }
