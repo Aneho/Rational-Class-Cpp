@@ -5,6 +5,7 @@
 #include <numeric>
 #include <stdexcept>
 
+Rational::Rational() : numerator(0), denominator(1) {}
 // Normalize rational number (ensures denominator > 0 and reduced form)
 void Rational::normalize() {
     if (denominator == 0) {

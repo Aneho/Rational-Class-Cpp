@@ -15,6 +15,7 @@ private:
 
 public:
     // Constructors
+    Rational();
     Rational(int num, int denom);
     Rational(int whole);
     Rational(float value);
@@ -35,29 +36,29 @@ public:
     
 
 
+    // Arithmetic with int
+    Rational operator+(int value) const;
+    Rational operator-(int value) const;
+    Rational operator*(int value) const;
+    Rational operator/(int value) const;
+
     // Arithmetic operators with Rational
     Rational operator+(const Rational& rhs) const;
     Rational operator-(const Rational& rhs) const;
     Rational operator*(const Rational& rhs) const;
     Rational operator/(const Rational& rhs) const;
 
-    // Arithmetic with int
-    Rational operator+(int) const;
-    Rational operator-(int) const;
-    Rational operator*(int) const;
-    Rational operator/(int) const;
-
     // Arithmetic with float
-    Rational operator+(float) const;
-    Rational operator-(float) const;
-    Rational operator*(float) const;
-    Rational operator/(float) const;
+    Rational operator+(float value) const;
+    Rational operator-(float value) const;
+    Rational operator*(float value) const;
+    Rational operator/(float value) const;
 
     // Arithmetic with double
-    Rational operator+(double) const;
-    Rational operator-(double) const;
-    Rational operator*(double) const;
-    Rational operator/(double) const;
+    Rational operator+(double value) const;
+    Rational operator-(double value) const;
+    Rational operator*(double value) const;
+    Rational operator/(double value) const;
 
  // Compound assignment
     Rational& operator+=(const Rational& rhs);
