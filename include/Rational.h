@@ -1,91 +1,43 @@
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
-#pragma once
-
 #include <iostream>
 #include <stdexcept>
+#include <numeric>
+#include <type_traits>
+#include <cmath>
 
 class Rational {
 private:
     int numerator;
     int denominator;
 
-    void normalize(); // Ensures denominator is positive and reduces fraction
+    void normalize();
 
 public:
-    // Constructors
-    Rational();
-    Rational(int num, int denom);
-    Rational(int whole);
-    Rational(float value);
-    Rational(double value);
-    Rational(const Rational& other);
+// Constructors
+Rational();            // Default constructor
+Rational(int);         // Constructor from int
+Rational(double);      // Constructor from double
+Rational(int num, int denom = 1); // Constructor with numerator and denominator
+
+    // Copy assignment
     Rational& operator=(const Rational& other);
-    // Accessors
-    //INSTRUCTOR HINT : These are the only getters you need. You do not need to add setters
+
+    // Getters
     int getNumerator() const;
     int getDenominator() const;
 
-
-     // Type conversion and checks
-    // INSTRUCTOR HINT : You do not need to add any additional type conversion or check functions
-    bool isInteger() const;
-    double toDouble() const;
-
-    
-
-
-    // Arithmetic with int
-    Rational operator+(int value) const;
-    Rational operator-(int value) const;
-    Rational operator*(int value) const;
-    Rational operator/(int value) const;
-
-    // Arithmetic operators with Rational
+    // Arithmetic operators
     Rational operator+(const Rational& rhs) const;
     Rational operator-(const Rational& rhs) const;
     Rational operator*(const Rational& rhs) const;
     Rational operator/(const Rational& rhs) const;
 
-    // Arithmetic with float
-    Rational operator+(float value) const;
-    Rational operator-(float value) const;
-    Rational operator*(float value) const;
-    Rational operator/(float value) const;
-
-    // Arithmetic with double
-    Rational operator+(double value) const;
-    Rational operator-(double value) const;
-    Rational operator*(double value) const;
-    Rational operator/(double value) const;
-
- // Compound assignment
     Rational& operator+=(const Rational& rhs);
     Rational& operator-=(const Rational& rhs);
     Rational& operator*=(const Rational& rhs);
     Rational& operator/=(const Rational& rhs);
-
-    // Compound assignment with int
-    Rational& operator+=(int value) { return *this += Rational(value); }
-    Rational& operator-=(int value) { return *this -= Rational(value); }
-    Rational& operator*=(int value) { return *this *= Rational(value); }
-    Rational& operator/=(int value) { return *this /= Rational(value); }
-
-    // Compound assignment with float
-    Rational& operator+=(float value) { return *this += Rational(value); }
-    Rational& operator-=(float value) { return *this -= Rational(value); }
-    Rational& operator*=(float value) { return *this *= Rational(value); }
-    Rational& operator/=(float value) { return *this /= Rational(value); }
-
-    // Compound assignment with double
-    Rational& operator+=(double value) { return *this += Rational(value); }
-    Rational& operator-=(double value) { return *this -= Rational(value); }
-    Rational& operator*=(double value) { return *this *= Rational(value); }
-    Rational& operator/=(double value) { return *this /= Rational(value); }
-
-
-   
 
     // Comparison operators
     bool operator==(const Rational& rhs) const;
@@ -95,50 +47,65 @@ public:
     bool operator>(const Rational& rhs) const;
     bool operator>=(const Rational& rhs) const;
 
-    // Comparison with int
-    bool operator==(int rhs) const { return *this == Rational(rhs); }
-    bool operator!=(int rhs) const { return !(*this == rhs); }
-    bool operator<(int rhs) const { return *this < Rational(rhs); }
-    bool operator<=(int rhs) const { return *this <= Rational(rhs); }
-    bool operator>(int rhs) const { return *this > Rational(rhs); }
-    bool operator>=(int rhs) const { return *this >= Rational(rhs); }
+    // Helper methods
+    double toDouble() const;
+    bool isInteger() const;
 
-    // Comparison with float
-    bool operator==(float rhs) const { return *this == Rational(rhs); }
-    bool operator!=(float rhs) const { return !(*this == rhs); }
-    bool operator<(float rhs) const { return *this < Rational(rhs); }
-    bool operator<=(float rhs) const { return *this <= Rational(rhs); }
-    bool operator>(float rhs) const { return *this > Rational(rhs); }
-    bool operator>=(float rhs) const { return *this >= Rational(rhs); }
-
-    // Comparison with double
-    bool operator==(double rhs) const { return *this == Rational(rhs); }
-    bool operator!=(double rhs) const { return !(*this == rhs); }
-    bool operator<(double rhs) const { return *this < Rational(rhs); }
-    bool operator<=(double rhs) const { return *this <= Rational(rhs); }
-    bool operator>(double rhs) const { return *this > Rational(rhs); }
-    bool operator>=(double rhs) const { return *this >= Rational(rhs); }
-
-    // Friend functions for
-   // Stream I/O
-    // THE FOLLOWING ARE FRIEND FUNCTIONS
-    // They are not members of the class but can access private members
-    // This allows us to use the << operator to print Rational objects
-    // and the >> operator to read Rational objects from streams
-    // This is a common pattern in C++ for operator overloading
+    // Friends
     friend std::ostream& operator<<(std::ostream& os, const Rational& r);
     friend std::istream& operator>>(std::istream& is, Rational& r);
 };
 
-// Header files for template-based comparison and arithmetic with numeric types
-/*
-Side note: 
-The files below help to separate the implementation of template functions.
-This is a common practice in C++ to keep the main class definition clean and focused on the class itself.
-Template functions are often defined in header files since they need to be visible to the compiler at the point of instantiation.
-*/
+// Mixed-type arithmetic
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+Rational operator+(const Rational& lhs, T rhs) {
+    return lhs + Rational(rhs);
+}
 
-#include "RationalComparisons.h"
-#include "RationalArithmetic.h"
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+Rational operator-(const Rational& lhs, T rhs) {
+    return lhs - Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+Rational operator*(const Rational& lhs, T rhs) {
+    return lhs * Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+Rational operator/(const Rational& lhs, T rhs) {
+    if (rhs == 0) throw std::domain_error("Division by zero");
+    return lhs / Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator==(const Rational& lhs, T rhs) {
+    return lhs == Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator!=(const Rational& lhs, T rhs) {
+    return lhs != Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator<(const Rational& lhs, T rhs) {
+    return lhs < Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator<=(const Rational& lhs, T rhs) {
+    return lhs <= Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator>(const Rational& lhs, T rhs) {
+    return lhs > Rational(rhs);
+}
+
+template <typename T, typename = std::enable_if_t<std::is_arithmetic_v<T>>>
+bool operator>=(const Rational& lhs, T rhs) {
+    return lhs >= Rational(rhs);
+}
 
 #endif // RATIONAL_H
